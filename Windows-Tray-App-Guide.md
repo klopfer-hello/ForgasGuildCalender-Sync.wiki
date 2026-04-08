@@ -152,8 +152,6 @@ If you enabled Google Calendar:
 5. Restart the tray app. The first sync will open a browser window for you to grant calendar access. After approval, the token is cached so you won't be asked again.
 6. In the Settings dialog, pick the calendar you want events to land in.
 
-![Google Cloud Console: OAuth client](screenshots/10-google-oauth-client.png)
-
 ### What gets synced
 
 For each upcoming event where one of your characters is **Signed** or **Confirmed**:
