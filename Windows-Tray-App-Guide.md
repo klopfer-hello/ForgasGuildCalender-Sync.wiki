@@ -14,7 +14,7 @@ This guide walks you through downloading, installing, configuring, and using **F
 
 > **Windows SmartScreen warning?** The executable is unsigned. Click **More info → Run anyway** the first time. You can verify integrity by comparing against the GitHub Actions build log linked from the release.
 
-_(screenshot: GitHub releases page with FGC-Sync.exe highlighted)_
+![GitHub release page](screenshots/01-github-release.png)
 
 ---
 
@@ -26,13 +26,13 @@ Double-click `FGC-Sync.exe`. On first launch, a **Setup Wizard** opens automatic
 
 Pick your World of Warcraft installation folder (the one that contains `WTF\`, `Interface\`, etc.).
 
-_(screenshot: Setup wizard step 1 — WoW directory picker)_
+![Setup wizard: WoW directory](screenshots/02-wizard-wow-path.png)
 
 ### Step 2 — Account & Guild
 
 The wizard scans `WTF\Account\` and lets you pick which account and guild to sync. The character list is detected automatically from `FGC_DB.profileKeys`.
 
-_(screenshot: Setup wizard step 2 — account and guild dropdowns)_
+![Setup wizard: account and guild](screenshots/03-wizard-account-guild.png)
 
 ### Step 3 — Discord (optional)
 
@@ -44,7 +44,7 @@ If you want per-event Discord channels with roster images and member pings, enab
 
 See the [Discord Bot Setup](#6-discord-bot-setup) section below for the full bot creation walkthrough. You can also skip this step and configure it later in **Settings**.
 
-_(screenshot: Setup wizard step 3 — Discord fields)_
+![Setup wizard: Discord](screenshots/04-wizard-discord.png)
 
 ### Step 4 — Google Calendar (optional)
 
@@ -55,7 +55,7 @@ If you want raids you're signed up for to appear in your personal Google Calenda
 
 You can skip this step and configure it later in **Settings**.
 
-_(screenshot: Setup wizard step 4 — Google Calendar selection)_
+![Setup wizard: Google Calendar](screenshots/05-wizard-google.png)
 
 After finishing the wizard, the tray icon appears in the system tray (bottom-right of the taskbar).
 
@@ -65,7 +65,7 @@ After finishing the wizard, the tray icon appears in the system tray (bottom-rig
 
 Right-click the purple **G** icon in the system tray to open the menu:
 
-_(screenshot: tray icon expanded menu)_
+![Tray menu](screenshots/06-tray-menu.png)
 
 | Menu entry | What it does |
 |------------|--------------|
@@ -106,7 +106,7 @@ Open via **right-click → Settings...**. You can change:
 
 > **Note:** changing `discord_guild_id` or `discord_category_id` automatically wipes the local `discord_message_mapping`, so the next sync will recreate channels under the new server/category.
 
-_(screenshot: Settings dialog with all fields visible)_
+![Settings dialog](screenshots/07-settings-dialog.png)
 
 ---
 
@@ -124,8 +124,8 @@ If you enabled Discord during the wizard, you need a Discord bot. Steps:
 8. Right-click the server icon → **Copy Server ID**.
 9. Paste **Bot Token**, **Server ID**, and **Category ID** into the Settings dialog.
 
-_(screenshot: Discord developer portal — Bot tab with intent toggle highlighted)_
-_(screenshot: Discord category permission settings)_
+![Discord developer portal: Bot tab with Server Members Intent](screenshots/08-discord-bot-intent.png)
+![Discord category permissions](screenshots/09-discord-category-permissions.png)
 
 ### How channel pings & roster images work
 
@@ -152,7 +152,7 @@ If you enabled Google Calendar:
 5. Restart the tray app. The first sync will open a browser window for you to grant calendar access. After approval, the token is cached so you won't be asked again.
 6. In the Settings dialog, pick the calendar you want events to land in.
 
-_(screenshot: Google Cloud Console — OAuth client creation)_
+![Google Cloud Console: OAuth client](screenshots/10-google-oauth-client.png)
 
 ### What gets synced
 
