@@ -1,1 +1,21 @@
-Welcome to the ForgasGuildCalender-Sync wiki!
+# FGC Calendar Sync Wiki
+
+Welcome! **FGC Calendar Sync** is a companion tool for the [Forga's Guild Calendar](https://github.com/ForgaNet/ForgasGuildCalendar) WoW addon. It reads raid/event data from the addon's SavedVariables and syncs it to **Google Calendar** and/or **Discord** (per-event channels with rendered roster images and member pings).
+
+## Guides
+
+- **[Windows Tray App Guide](Windows-Tray-App-Guide)** — download, install, and use the system tray app on Windows. Covers the setup wizard, tray menu, Discord bot setup, Google Calendar setup, and troubleshooting.
+
+## Quick links
+
+- [Latest release](https://github.com/klopfer-hello/ForgasGuildCalender-Sync/releases/latest)
+- [Source on GitHub](https://github.com/klopfer-hello/ForgasGuildCalender-Sync)
+- [Report an issue](https://github.com/klopfer-hello/ForgasGuildCalender-Sync/issues)
+- [README](https://github.com/klopfer-hello/ForgasGuildCalender-Sync#readme) — installation for Windows (exe / pip) and Linux (headless CLI)
+
+## What it does
+
+- **Discord Bot** — creates per-event channels, posts roster images (groups, roles, class icons), pings confirmed members, retries late joiners, auto-deletes channels 24 h after the raid.
+- **Google Calendar** — syncs raids you're signed up for to your personal calendar with title, time, duration, location, and roster.
+
+Both features are independent — configure either or both.
