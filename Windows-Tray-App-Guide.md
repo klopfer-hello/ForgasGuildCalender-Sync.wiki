@@ -1,6 +1,6 @@
 # Windows Tray App — Setup & Usage Guide
 
-This guide walks you through downloading, installing, configuring, and using **FGC Calendar Sync** as a Windows system tray application. The tray app runs in the background, watches your WoW SavedVariables file, and automatically syncs raid events to Google Calendar and/or Discord.
+This guide walks you through downloading, installing, configuring, and using **FGC Sync** as a Windows system tray application. The tray app runs in the background, watches your WoW SavedVariables file, and automatically syncs raid events to Google Calendar and/or Discord.
 
 > **Looking for the headless Linux/cron version?** See the [README](https://github.com/klopfer-hello/ForgasGuildCalender-Sync#linux--pip-install-headless-cli) instead.
 

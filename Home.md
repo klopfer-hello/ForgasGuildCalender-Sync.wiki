@@ -1,9 +1,9 @@
-# FGC Calendar Sync Wiki
+# FGC Sync Wiki
 
 > ## Disclaimer
 > This is an independent, community-made tool. It is **not affiliated with, endorsed by, or related to** the developers or maintainers of the [Forga's Guild Calendar](https://github.com/ForgaNet/ForgasGuildCalendar) addon. All trademarks and product names belong to their respective owners.
 
-Welcome! **FGC Calendar Sync** is a companion tool for the [Forga's Guild Calendar](https://github.com/ForgaNet/ForgasGuildCalendar) WoW addon. It reads raid/event data from the addon's SavedVariables and syncs it to **Google Calendar** and/or **Discord** (per-event channels with rendered roster images and member pings).
+Welcome! **FGC Sync** is a companion tool for the [Forga's Guild Calendar](https://github.com/ForgaNet/ForgasGuildCalendar) WoW addon. It reads raid/event data from the addon's SavedVariables and syncs it to **Google Calendar** and/or **Discord** (per-event channels with rendered roster images and member pings).
 
 ## Guides
 
