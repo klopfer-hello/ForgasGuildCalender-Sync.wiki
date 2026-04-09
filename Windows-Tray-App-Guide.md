@@ -36,7 +36,11 @@ The wizard scans `WTF\Account\` and lets you pick which account and guild to syn
 
 ### Step 3 — Discord (optional)
 
-If you want per-event Discord forum threads with roster images and member pings, enable Discord here. You will need:
+If you want per-event Discord forum threads with roster images and member pings, enable Discord here. There are two ways to configure it:
+
+**Option A — Setup code** (easiest): if someone in your guild already has FGC Sync configured, they can generate a setup code with `fgc-sync-cli --export-code`. Paste the code into the **Setup code** field and click **Import** — the bot token, server ID, and forum channel ID are filled in automatically.
+
+**Option B — Manual**: enter the three fields yourself:
 
 - **Bot Token** — from [Discord Developer Portal](https://discord.com/developers/applications)
 - **Server (Guild) ID** — right-click your server icon → Copy Server ID (Developer Mode required)
@@ -197,7 +201,7 @@ Back up `config.json` if you want to preserve your event mappings across reinsta
 | "401 Unauthorized" in Discord errors | Bot token is wrong or was regenerated — re-paste it in Settings |
 | Discord errors with "403" or "404" | Bot is not in the server, or category ID is wrong, or bot lacks Manage Channels on the category |
 | Google Calendar events not appearing | Check `sync.log` for OAuth errors; delete `token.json` to force re-auth |
-| Two clients are flapping channels / double-pinging | Update both clients to the latest version — newer clients embed the SavedVariables mtime in image filenames and skip syncing if their data is older |
+| Two clients are flapping channels / double-pinging | Update both clients to the latest version — newer clients embed the SavedVariables mtime in image filenames, skip syncing if their data is older, and scan thread history to avoid duplicate pings |
 | No sync happening at all | Check that **Sync Now** works manually; if yes, the file watcher may need a `/reload` in WoW to retrigger |
 
 If you're stuck, open the log file (**Open Log File** menu entry) and grep for `ERROR` or `WARNING` lines. For bug reports, attach the relevant log excerpt to a [GitHub issue](https://github.com/klopfer-hello/ForgasGuildCalender-Sync/issues).

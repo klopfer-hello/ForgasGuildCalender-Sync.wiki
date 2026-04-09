@@ -52,7 +52,7 @@ The setup wizard will ask you for:
 1. **WoW installation directory** — the folder containing `WTF/`, `Interface/`, etc.
 2. **Account** — which WTF account folder to read
 3. **Guild** — which guild's calendar to sync
-4. **Discord** (optional) — bot token, server ID, forum channel ID
+4. **Discord** (optional) — paste a **setup code** from a guildmate, or enter bot token, server ID, and forum channel ID manually
 5. **Google Calendar** (optional) — requires a `client_secrets.json` file
 
 Config is saved to `~/.config/ForgasGuildCalendar-Sync/config.json` (XDG).
@@ -74,10 +74,22 @@ fgc-sync-cli                # sync Google Calendar + Discord
 fgc-sync-cli --discord-only # skip Google Calendar
 ```
 
+Use `--dry-run` to preview what would happen without making changes:
+
+```bash
+fgc-sync-cli --dry-run
+```
+
 Use `--force` to delete all tracked Discord threads and recreate them from scratch (useful for recovering from inconsistent state):
 
 ```bash
 fgc-sync-cli --discord-only --force
+```
+
+To generate a **setup code** for sharing your Discord config with guildmates:
+
+```bash
+fgc-sync-cli --export-code
 ```
 
 ---
@@ -189,14 +201,16 @@ journalctl --user -u fgc-sync.service --since today
 
 | Flag | Description |
 |------|-------------|
-| `--version` | Print version and exit |
-| `--about` | Show version and license information |
-| `--setup` | Re-run interactive setup |
+| `--dry-run` | Preview what sync would do without making changes |
 | `--discord-only` | Only sync to Discord, skip Google Calendar |
 | `--force` | Delete all tracked Discord threads and recreate from scratch |
+| `--export-code` | Print a setup code encoding the Discord config for sharing |
+| `--setup` | Re-run interactive setup |
+| `--config-dir DIR` | Use a custom config directory |
 | `--check-update` | Check if a newer version is available |
 | `--update` | Download and install the latest version |
-| `--config-dir DIR` | Use a custom config directory |
+| `--version` | Print version and exit |
+| `--about` | Show version and license information |
 
 ---
 
@@ -237,5 +251,5 @@ pip install --upgrade "fgc-sync @ git+https://github.com/klopfer-hello/ForgasGui
 | Discord "401 Unauthorized" | Bot token is wrong or regenerated — re-run `--setup` |
 | Discord "403" / "404" | Bot not in server, or forum channel ID wrong, or missing permissions |
 | Google Calendar not syncing | Check `sync.log` for OAuth errors; delete `token.json` to force re-auth |
-| Two clients flapping / double-pinging | Update both to latest — newer clients use mtime guards |
+| Two clients flapping / double-pinging | Update both to latest — newer clients use mtime guards and scan thread history to avoid duplicate pings |
 | `fgc-sync-cli: command not found` | Activate the venv first, or create the symlink in `~/.local/bin` |
