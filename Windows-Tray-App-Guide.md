@@ -36,11 +36,11 @@ The wizard scans `WTF\Account\` and lets you pick which account and guild to syn
 
 ### Step 3 — Discord (optional)
 
-If you want per-event Discord channels with roster images and member pings, enable Discord here. You will need:
+If you want per-event Discord forum threads with roster images and member pings, enable Discord here. You will need:
 
 - **Bot Token** — from [Discord Developer Portal](https://discord.com/developers/applications)
 - **Server (Guild) ID** — right-click your server icon → Copy Server ID (Developer Mode required)
-- **Category ID** — right-click the raid category → Copy Category ID
+- **Forum Channel ID** — right-click the forum channel → Copy Channel ID
 
 See the [Discord Bot Setup](#6-discord-bot-setup) section below for the full bot creation walkthrough. You can also skip this step and configure it later in **Settings**.
 
@@ -102,9 +102,9 @@ Open via **right-click → Settings...**. You can change:
 - **Timezone** (default `Europe/Berlin`)
 - **Default event duration** (in hours)
 - **Google Calendar** target
-- **Discord** bot token, server ID, category ID
+- **Discord** bot token, server ID, forum channel ID
 
-> **Note:** changing `discord_guild_id` or `discord_category_id` automatically wipes the local `discord_message_mapping`, so the next sync will recreate channels under the new server/category.
+> **Note:** changing `discord_guild_id` or `discord_forum_id` automatically wipes the local `discord_message_mapping`, so the next sync will recreate threads under the new server/forum.
 
 ![Settings dialog](screenshots/07-settings-dialog.png)
 
@@ -116,27 +116,29 @@ If you enabled Discord during the wizard, you need a Discord bot. Steps:
 
 1. Go to [Discord Developer Portal](https://discord.com/developers/applications) → **New Application**.
 2. **Bot** tab → **Add Bot** → **Reset Token** and copy it. Enable **Server Members Intent** (required so the bot can resolve WoW character names to Discord members).
-3. **OAuth2 → URL Generator** → scope **`bot`**, permissions: **Send Messages**, **Manage Channels**, **Read Message History**.
+3. **OAuth2 → URL Generator** → scope **`bot`**, permissions: **Send Messages**, **Manage Threads**, **Read Message History**.
 4. Open the generated URL and invite the bot to your server.
-5. In Discord, create a **category** for raid channels (e.g. "Raids").
-6. Right-click the category → **Edit Category → Permissions** → add the bot's role with **Manage Channels** (scoped to this category only — prevents the bot from touching other channels).
-7. Right-click the category → **Copy Category ID** (requires User Settings → Advanced → **Developer Mode** enabled).
-8. Right-click the server icon → **Copy Server ID**.
-9. Paste **Bot Token**, **Server ID**, and **Category ID** into the Settings dialog.
+5. In Discord, create a **forum channel** for raid threads (e.g. "Raids").
+6. Right-click the forum channel → **Edit Channel → Permissions** → add the bot's role with **Manage Threads** and **Send Messages in Threads** (scoped to this channel only).
+7. (Recommended) Set the forum's **"Hide After Inactivity"** to **1 Week** so old threads don't clutter the view.
+8. Right-click the forum channel → **Copy Channel ID** (requires User Settings → Advanced → **Developer Mode** enabled).
+9. Right-click the server icon → **Copy Server ID**.
+10. Paste **Bot Token**, **Server ID**, and **Forum Channel ID** into the Settings dialog.
 
 ![Discord developer portal: Bot tab with Server Members Intent](screenshots/08-discord-bot-intent.png)
-![Discord category permissions](screenshots/09-discord-category-permissions.png)
+![Discord bot permissions](screenshots/09-discord-category-permissions.png)
+![Discord forum: Hide After Inactivity setting](screenshots/10-discord-threads-hide-after-inactivity.png)
 
-### How channel pings & roster images work
+### How forum threads, pings & roster images work
 
 For each raid in the next 7 days that has a **confirmed roster** (group assignments):
 
-- A **channel** is created under the category, named `YYYY-MM-DD-HH:MM-event-slug`.
-- A **roster image** is rendered (groups, roles, class icons, footer counts) and posted in the channel.
+- A **forum thread** is created, named with the German weekday, date, time, and short raid name (e.g. `Do 03.04. 20:00 — Gruul mit Forga`).
+- A **roster image** is rendered (groups, roles, class icons, footer counts) and posted as the thread's starter message.
 - A **"Confirmed: @user1 @user2 ..."** message pings every confirmed member that the bot can match to a Discord member (case-insensitive substring match against nickname / display name / username).
 - When the roster changes, the image is updated in place and a **"Newly confirmed: ..."** message pings only the people added since the last sync.
-- Members who weren't yet in the Discord server when the channel was created are **retried on every sync** — once they join, the next sync will ping them.
-- Channels are auto-deleted **24 hours after the raid** ends.
+- Members who weren't yet in the Discord server when the thread was created are **retried on every sync** — once they join, the next sync will ping them.
+- Threads are auto-deleted **24 hours after the raid** ends.
 
 ---
 

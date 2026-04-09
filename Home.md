@@ -8,6 +8,7 @@ Welcome! **FGC Sync** is a companion tool for the [Forga's Guild Calendar](https
 ## Guides
 
 - **[Windows Tray App Guide](Windows-Tray-App-Guide)** — download, install, and use the system tray app on Windows. Covers the setup wizard, tray menu, Discord bot setup, Google Calendar setup, and troubleshooting.
+- **[Linux CLI Guide](Linux-CLI-Guide)** — install the headless CLI via pip, run with cron or systemd timers. No GUI or PySide6 needed.
 
 ## Quick links
 
