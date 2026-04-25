@@ -138,6 +138,26 @@ If you enabled Discord during the wizard, you need a Discord bot. Steps:
 ![Discord bot permissions](screenshots/09-discord-category-permissions.png)
 ![Discord forum: Hide After Inactivity setting](screenshots/10-discord-threads-hide-after-inactivity.png)
 
+### Weekly raid overview
+
+In addition to the per-event threads, the bot maintains a single **permanent** forum thread named `Wöchentliche Raid Übersicht` (de-DE) or `Weekly Raid Overview` (en-UK) that shows the current ISO week's schedule as a school-timetable-style image:
+
+- 7 day columns (Mon–Sun) × hourly rows. The visible hour range is dynamic — it shrinks/grows to fit your week's actual raid times.
+- Each raid cell shows the short raid name, time range (`20:00–22:30`), raid leader (`RL: <name>`), `Bestätigt` (= confirmed), and `Angemeldet` (= confirmed + signed). Labels are translated for English.
+- Parallel raids on the same day sit side-by-side in equal-width lanes.
+- The thread itself persists forever — every sync edits the **starter message in place** with a fresh image and a text summary like:
+
+  ```
+  **Raid Übersicht — KW 16 / 2026**
+  13.04.2026 – 19.04.2026
+  3 Raid(s) geplant
+  ```
+
+  (English: `Raid Overview — CW 16 / 2026` / `3 raid(s) scheduled`.)
+
+- Unlike per-event threads, the weekly overview **includes every planned raid in the week regardless of roster status** — not just those with a confirmed group.
+- A thread created under one language is adopted (not duplicated) after switching the application language.
+
 ### How forum threads, pings & roster images work
 
 For each raid in the next 7 days that has a **confirmed roster** (group assignments):
@@ -205,7 +225,7 @@ Back up `config.json` if you want to preserve your event mappings across reinsta
 |---------|-------|
 | Tray icon doesn't appear | Run from a terminal to see startup errors, or check `sync.log` |
 | "401 Unauthorized" in Discord errors | Bot token is wrong or was regenerated — re-paste it in Settings |
-| Discord errors with "403" or "404" | Bot is not in the server, or category ID is wrong, or bot lacks Manage Channels on the category |
+| Discord errors with "403" or "404" | Bot is not in the server, or forum channel ID is wrong, or bot lacks Manage Threads / Send Messages in Threads on the forum channel |
 | Google Calendar events not appearing | Check `sync.log` for OAuth errors; delete `token.json` to force re-auth |
 | Two clients are flapping channels / double-pinging | Update both clients to the latest version — newer clients embed the SavedVariables mtime in image filenames, skip syncing if their data is older, and scan thread history to avoid duplicate pings |
 | No sync happening at all | Check that **Sync Now** works manually; if yes, the file watcher may need a `/reload` in WoW to retrigger |

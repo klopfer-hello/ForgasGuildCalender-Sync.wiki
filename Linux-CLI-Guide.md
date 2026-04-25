@@ -89,11 +89,27 @@ Use `--force` to delete all tracked Discord threads and recreate them from scrat
 fgc-sync-cli --discord-only --force
 ```
 
+To run **only** the weekly raid overview thread (skip per-event threads and Google Calendar):
+
+```bash
+fgc-sync-cli --weekly-only
+```
+
+Combine with `--dry-run` to write a `weekly_preview.png` to your config directory without touching Discord — useful for previewing the rendered image before deploying:
+
+```bash
+fgc-sync-cli --weekly-only --dry-run
+```
+
 To generate a **setup code** for sharing your Discord config with guildmates:
 
 ```bash
 fgc-sync-cli --export-code
 ```
+
+### Weekly raid overview
+
+If Discord is configured, every sync also maintains a single permanent forum thread (`Wöchentliche Raid Übersicht` / `Weekly Raid Overview`) with a school-timetable image of the current ISO week. Unlike per-event threads, this overview includes **every** planned raid in the week regardless of roster status. The thread persists forever — only the starter message and image are updated in place. See the [Windows guide's weekly overview section](Windows-Tray-App-Guide#weekly-raid-overview) for the visual layout.
 
 ---
 
@@ -204,8 +220,9 @@ journalctl --user -u fgc-sync.service --since today
 
 | Flag | Description |
 |------|-------------|
-| `--dry-run` | Preview what sync would do without making changes |
+| `--dry-run` | Preview what sync would do without making changes (also writes `weekly_preview.png` to the config dir for local review) |
 | `--discord-only` | Only sync to Discord, skip Google Calendar |
+| `--weekly-only` | Only sync the weekly overview thread (skip per-event threads and Google Calendar) |
 | `--force` | Delete all tracked Discord threads and recreate from scratch |
 | `--export-code` | Print a setup code encoding the Discord config for sharing |
 | `--setup` | Re-run interactive setup |
