@@ -49,13 +49,16 @@ fgc-sync-cli
 
 The setup wizard will ask you for:
 
-1. **WoW installation directory** — the folder containing `WTF/`, `Interface/`, etc.
-2. **Account** — which WTF account folder to read
-3. **Guild** — which guild's calendar to sync
-4. **Discord** (optional) — paste a **setup code** from a guildmate, or enter bot token, server ID, and forum channel ID manually
-5. **Google Calendar** (optional) — requires a `client_secrets.json` file
+1. **Language** — pick **English** (`en-UK`) or **Deutsch** (`de-DE`). Subsequent prompts (and CLI output thereafter) use the chosen language. Change it later by editing `language` in `config.json` or re-running `--setup`.
+2. **WoW installation directory** — the folder containing `WTF/`, `Interface/`, etc.
+3. **Account** — which WTF account folder to read
+4. **Guild** — which guild's calendar to sync
+5. **Discord** (optional) — paste a **setup code** from a guildmate, or enter bot token, server ID, and forum channel ID manually
+6. **Google Calendar** (optional) — requires a `client_secrets.json` file
 
 Config is saved to `~/.config/ForgasGuildCalendar-Sync/config.json` (XDG).
+
+> **Tip:** `fgc-sync-cli --help` is rendered in your configured language. Set `language` in `config.json` (or pick it during `--setup`) to see argparse output and error messages translated.
 
 To re-run setup later:
 

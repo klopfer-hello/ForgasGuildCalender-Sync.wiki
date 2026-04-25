@@ -23,3 +23,5 @@ Welcome! **FGC Sync** is a companion tool for the [Forga's Guild Calendar](https
 - **Google Calendar** — syncs raids you're signed up for to your personal calendar with title, time, duration, location, and roster.
 
 Both features are independent — configure either or both.
+
+**Languages:** English (`en-UK`) and Deutsch (`de-DE`). The first prompt of the setup wizard (CLI and GUI) lets you pick — you can change it later in Settings. CLI `--help` is also localized.

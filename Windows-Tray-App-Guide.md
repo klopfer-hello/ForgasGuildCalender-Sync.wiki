@@ -20,21 +20,25 @@ This guide walks you through downloading, installing, configuring, and using **F
 
 ## 2. First launch — Setup Wizard
 
-Double-click `FGC-Sync.exe`. On first launch, a **Setup Wizard** opens automatically. It walks you through four steps:
+Double-click `FGC-Sync.exe`. On first launch, a **Setup Wizard** opens automatically. It walks you through five steps:
 
-### Step 1 — WoW directory
+### Step 1 — Language
+
+Pick the language used by the application — currently **English** (`en-UK`) or **Deutsch** (`de-DE`). The choice takes effect immediately, so the rest of the wizard appears in your selected language. You can change it later in **Settings**.
+
+### Step 2 — WoW directory
 
 Pick your World of Warcraft installation folder (the one that contains `WTF\`, `Interface\`, etc.).
 
 ![Setup wizard: WoW directory](screenshots/02-wizard-wow-path.png)
 
-### Step 2 — Account & Guild
+### Step 3 — Account & Guild
 
 The wizard scans `WTF\Account\` and lets you pick which account and guild to sync. The character list is detected automatically from `FGC_DB.profileKeys`.
 
 ![Setup wizard: account and guild](screenshots/03-wizard-account-guild.png)
 
-### Step 3 — Discord (optional)
+### Step 4 — Discord (optional)
 
 If you want per-event Discord forum threads with roster images and member pings, enable Discord here. There are two ways to configure it:
 
@@ -50,7 +54,7 @@ See the [Discord Bot Setup](#6-discord-bot-setup) section below for the full bot
 
 ![Setup wizard: Discord](screenshots/04-wizard-discord.png)
 
-### Step 4 — Google Calendar (optional)
+### Step 5 — Google Calendar (optional)
 
 If you want raids you're signed up for to appear in your personal Google Calendar:
 
@@ -101,6 +105,7 @@ After every sync the tray icon shows a brief notification with the result (e.g. 
 
 Open via **right-click → Settings...**. You can change:
 
+- **Language** — switch between English and Deutsch on the fly
 - **WoW directory** and account folder
 - **Guild** (dropdown of guilds present in your SavedVariables)
 - **Timezone** (default `Europe/Berlin`)
@@ -137,11 +142,12 @@ If you enabled Discord during the wizard, you need a Discord bot. Steps:
 
 For each raid in the next 7 days that has a **confirmed roster** (group assignments):
 
-- A **forum thread** is created, named with the German weekday, date, time, and short raid name (e.g. `Do 03.04. 20:00 — Gruul mit Forga`).
-- A **roster image** is rendered (groups, roles, class icons, footer counts) and posted as the thread's starter message.
-- A **"Confirmed: @user1 @user2 ..."** message pings every confirmed member that the bot can match to a Discord member (case-insensitive substring match against nickname / display name / username).
-- When the roster changes, the image is updated in place and a **"Newly confirmed: ..."** message pings only the people added since the last sync.
+- A **forum thread** is created, named with weekday, date, time, and short raid name. Format depends on your selected language: `Do 03.04. 20:00 — Gruul mit Forga` (de-DE) or `Thu 03.04. 20:00 — Gruul with Forga` (en-UK). Threads created under one language stay discoverable after switching to the other — no orphaned duplicates.
+- A **roster image** is rendered (groups, roles, class icons, footer counts) and posted as the thread's starter message. Image labels (Confirmed/Bestätigt, Signed/Angemeldet, day names, etc.) follow the selected language.
+- A ping message is posted listing every confirmed member that the bot can match to a Discord member (case-insensitive substring match against nickname / display name / username). The label is `Confirmed:` (en-UK) or `Bestätigt:` (de-DE).
+- When the roster changes, the image is updated in place and a `Newly confirmed:` / `Neu bestätigt:` message pings only the people added since the last sync.
 - Members who weren't yet in the Discord server when the thread was created are **retried on every sync** — once they join, the next sync will ping them.
+- The bot's ping-history scan recognizes prior pings in **either language**, so switching language does not cause re-pings.
 - Threads are auto-deleted **24 hours after the raid** ends.
 
 ---
